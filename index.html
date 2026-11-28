@@ -34,12 +34,12 @@
         animation: a 2s calc(var(--i) * .15s) cubic-bezier(.25, .6, .35, 1) backwards;
     }
 
-    .background>svg>g>g { filter: url(#h) }
+    .background>svg>g>g {filter: url(#h);}
     .background>svg>g>g>g { filter: url(#n) }
 
     /* Chromium: CSS drop-shadow blinks there on large animated layers, so use the SVG-filter shadow instead */
     .c .background>svg { filter: none }
-    .c .background>svg>g { filter: url(#f) }
+    .c .background>svg>g { filter: url(#f); }
 
     @keyframes a {
         from {
@@ -54,18 +54,31 @@
         margin: 0;
     }
 
+    * {
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
     body {
         background: #000;
         display: flex;
         align-items: center;
         justify-content: center;
     }
+
+    .jetbrains-logo {
+        position: fixed;
+        width: 41vw;
+        object-fit: cover;
+        height: 10vw;
+        margin-top: -2vw;
+    }
 </style>
 <script>if (window.chrome) document.documentElement.className = "c"</script>
 
 <svg width="0" height="0" style="position:absolute">
     <filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="60" result="k"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="k"/>
         <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
         <feComposite in2="k" operator="arithmetic" k1="2" result="l"/>
         <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
@@ -73,7 +86,7 @@
         <feComposite in2="l" operator="arithmetic" k2="1" k3="1"/>
         <feOffset dx="-2" dy="3"/>
         <feComposite in2="k" operator="arithmetic" k1="4" result="b"/>
-        <feFlood flood-opacity=".6"/>
+        <feFlood flood-opacity=".3"/>
         <feComposite in2="b" operator="in"/>
         <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
@@ -109,3 +122,9 @@
     <svg style="--i:1;--k:.18;--x:178;--y:358;--w:101;--h:102" viewBox="0 0 101 102"><g><g><g><use href="#r" fill="#d33310" transform="translate(72.7 33.8)rotate(246.1)scale(47.4)"/></g></g></g></svg>
     <svg style="--i:0;--k:.13;--x:188;--y:359;--w:79;--h:79" viewBox="0 0 79 79"><g><g><use href="#r" fill="#ec4413" transform="translate(62.7 32.8)rotate(270)scale(40.5)"/></g></g></svg>
 </div>
+
+<svg class="jetbrains-logo" viewBox="0 0 298 64">
+    <path fill="#000" d="M8 16h40v40.01H8z"/>
+    <path fill="#fff" d="M86.48 40.59q0 1.26-.53 2.25a3.7 3.7 0 0 1-1.52 1.52q-.98.54-2.24.54H78V51h5.08q2.86 0 5.15-1.28a9.4 9.4 0 0 0 3.58-3.55 10 10 0 0 0 1.3-5.09V21.02h-6.63zm17.86-1.83h13.9v-5.6h-13.9v-6.37h15.36v-5.77H97.88v29.97h22.24v-5.77h-15.78zm17.86-11.8h8.89v24.02h6.63V26.96h8.84v-5.94H122.2v5.95m47.03 9a8 8 0 0 0-1.68-.64 8 8 0 0 0 1.28-.49 6.4 6.4 0 0 0 2.58-2.39q.93-1.54.93-3.53 0-2.3-1.24-4.1-1.25-1.8-3.49-2.8T162.5 21h-13.32v29.97h13.58q3 0 5.38-1.05a8.7 8.7 0 0 0 3.68-2.95 7.4 7.4 0 0 0 1.3-4.3q0-2.23-1.02-3.99a7 7 0 0 0-2.86-2.73zm-13.6-9.91h5.88q1.22 0 2.16.43a3.4 3.4 0 0 1 1.47 1.26q.52.8.52 1.9a3.46 3.46 0 0 1-2 3.29q-.93.45-2.15.46h-5.89v-7.35Zm10.13 18.13q-.57.85-1.6 1.31t-2.4.46h-6.14v-7.69h6.15q1.32 0 2.37.5a4 4 0 0 1 1.61 1.39q.58.9.58 2.04a3.5 3.5 0 0 1-.57 2m29.6-5.3a9 9 0 0 0 3.86-3.37q1.38-2.17 1.38-5.03c0-2.86-.45-3.53-1.35-4.96a9 9 0 0 0-3.81-3.33 13 13 0 0 0-5.72-1.17H176.6v29.97h6.64V40.08h4.32l6.09 10.91h7.57l-6.85-11.72q.52-.18 1-.4zm-2.15-6.13a3.6 3.6 0 0 1-1.59 1.44q-1.02.51-2.42.51h-5.97v-8.3h5.97q1.4 0 2.42.5a3.6 3.6 0 0 1 1.59 1.44q.55.92.55 2.19 0 1.25-.55 2.2zm20.6-11.73-10.72 29.97h6.75l2.12-6.61h11.11l2.27 6.61h6.61L221 21.02zm-.35 18.34 3.45-10.58.4-1.92.41 1.92 3.69 10.58zM234.16 51H241V21.02h-6.85zm31.02-9.7-12.9-20.27h-6.46v29.97h6.05V30.72l12.83 20.27h6.53V21.02h-6.05zm31.52-3.35a9 9 0 0 0-2.73-3.14 10 10 0 0 0-4.02-1.7l-5.1-1.04a4 4 0 0 1-1.9-1 2.5 2.5 0 0 1-.7-1.78q0-.96.51-1.68.52-.72 1.44-1.12.93-.4 2.16-.4t2.18.42a3.4 3.4 0 0 1 1.46 1.18 3 3 0 0 1 .53 1.72h6.64a8.3 8.3 0 0 0-1.44-4.62 9 9 0 0 0-3.84-3.15 13 13 0 0 0-5.6-1.13q-3.13 0-5.56 1.17a9 9 0 0 0-3.8 3.27 8.5 8.5 0 0 0-1.37 4.76q0 2.17.88 3.9a8 8 0 0 0 2.48 2.9 10 10 0 0 0 3.72 1.6l5.4 1.12q1.33.32 2.1 1.16.77.82.77 2.08a3 3 0 0 1-.57 1.8q-.56.8-1.58 1.22-1.02.44-2.4.43c-.91 0-1.78-.16-2.52-.48a4 4 0 0 1-1.74-1.37 3.4 3.4 0 0 1-.61-2.04h-6.64a8.8 8.8 0 0 0 1.5 4.95 10 10 0 0 0 4.04 3.33q2.57 1.2 5.89 1.2c2.2 0 4.2-.4 5.91-1.23a10 10 0 0 0 4.03-3.37 8.5 8.5 0 0 0 1.44-4.87q0-2.22-.98-4.1zM13 47h17v4H13z"/>
+    <path fill="#fff" fill-rule="evenodd" d="M20.34 3.66 8 16l-4.34 4.34A12.5 12.5 0 0 0 0 29.18V59a5 5 0 0 0 5 5h29.82c3.32 0 6.49-1.32 8.84-3.66L48 56l12.34-12.34A12.5 12.5 0 0 0 64 34.82V5a5 5 0 0 0-5-5H29.18c-3.32 0-6.49 1.32-8.84 3.66M48 56V16H8v40z" clip-rule="evenodd"/>
+</svg>

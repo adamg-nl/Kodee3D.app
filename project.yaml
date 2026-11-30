@@ -1,0 +1,7 @@
+modules:
+  - babylon
+  - common/logging
+  - core
+  - desktop
+  - desktop/electron
+  - desktop/macos

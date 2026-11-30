@@ -1,0 +1,11 @@
+product:
+  type: js/app
+
+apply:
+  - //kotlin-toolchain/templates/js.module-template.yaml
+
+dependencies:
+  - //common/logging
+  - bom: org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:2026.6.1
+  - org.jetbrains.kotlin-wrappers:kotlin-electron
+  - org.jetbrains.kotlin-wrappers:kotlin-node

@@ -1,3 +1,5 @@
-#!/bin/sh
+#!/usr/bin/env bash
+PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." &> /dev/null && pwd)"
+cd "${PROJECT_ROOT}"
 
-exec /usr/bin/open -a "Terminal"
+./build/tasks/_macos_linkMacosArm64Release/macos.kexe

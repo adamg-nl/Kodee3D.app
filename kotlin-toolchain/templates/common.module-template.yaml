@@ -1,0 +1,4 @@
+settings:
+  kotlin:
+    languageVersion: 2.3
+    rpc: enabled

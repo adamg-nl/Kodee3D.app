@@ -1,0 +1,9 @@
+product:
+  type: kmp/lib
+  platforms: [ js, wasmJs, macosArm64, jvm ]
+
+apply:
+  - //kotlin-toolchain/templates/common.module-template.yaml
+
+dependencies:
+  - io.github.oshai:kotlin-logging:8.0.7
